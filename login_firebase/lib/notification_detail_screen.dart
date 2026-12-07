@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Halaman yang dibuka ketika notifikasi di-klik.
 class NotificationDetailScreen extends StatelessWidget {
   final Map<String, dynamic> data;
 
@@ -8,17 +7,25 @@ class NotificationDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Pisahkan title & body dari data tambahan
     final extraData = Map<String, dynamic>.from(data)
       ..remove('title')
-      ..remove('body');
+      ..remove('body')
+      ..remove('image');
+
+    final imageUrl = data['image']?.toString();
 
     return Scaffold(
       appBar: AppBar(title: const Text('Detail Notifikasi')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Icon(Icons.notifications_active, size: 80, color: Colors.orange),
+          Icon(
+            data['kategori'] == 'promo'
+                ? Icons.shopping_cart
+                : Icons.notifications_active,
+            size: 80,
+            color: const Color.fromARGB(255, 98, 0, 255),
+          ),
           const SizedBox(height: 16),
           Text(
             data['title']?.toString() ?? '-',
@@ -31,6 +38,22 @@ class NotificationDetailScreen extends StatelessWidget {
             style: const TextStyle(fontSize: 16),
             textAlign: TextAlign.center,
           ),
+          if (imageUrl != null && imageUrl.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Image.network(
+                imageUrl,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return const Padding(
+                    padding: EdgeInsets.all(16),
+                    child: Text('Gambar gk bisa dimuat.'),
+                  );
+                },
+              ),
+            ),
+          ],
           const Divider(height: 32),
           const Text(
             'Data tambahan (data payload):',
@@ -39,10 +62,10 @@ class NotificationDetailScreen extends StatelessWidget {
           const SizedBox(height: 8),
           if (extraData.isEmpty) const Text('Tidak ada data tambahan.'),
           ...extraData.entries.map(
-            (e) => Card(
+            (entry) => Card(
               child: ListTile(
-                title: Text(e.key),
-                subtitle: Text(e.value.toString()),
+                title: Text(entry.key),
+                subtitle: Text(entry.value.toString()),
               ),
             ),
           ),
