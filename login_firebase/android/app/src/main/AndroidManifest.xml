@@ -1,10 +1,17 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Izin menampilkan notifikasi (Android 13+) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- [Materi 9] Izin akses internet untuk memanggil backend API -->
+    <uses-permission android:name="android.permission.INTERNET"/>
 
     <application
         android:label="login_firebase"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:usesCleartextTraffic="true">
+        <!-- [Materi 9] usesCleartextTraffic: izinkan http:// (tanpa https) ke backend lokal.
+             Untuk aplikasi produksi gunakan HTTPS dan hapus baris ini. -->
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
