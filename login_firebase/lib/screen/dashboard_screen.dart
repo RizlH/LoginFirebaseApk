@@ -6,8 +6,8 @@ import 'package:login_firebase/api/api_service.dart';
 import 'package:login_firebase/fcm_token_card.dart';
 import 'package:login_firebase/models/user_profile.dart';
 import 'package:login_firebase/notification_service.dart';
-import 'package:login_firebase/screens/inbox_screen.dart';
-import 'package:login_firebase/screens/profile_screen.dart';
+import 'package:login_firebase/screen/inbox_screen.dart';
+import 'package:login_firebase/screen/profile_screen.dart';
  
 /// Dashboard setelah login (pengganti UserInfoScreen di materi 7).
 ///
