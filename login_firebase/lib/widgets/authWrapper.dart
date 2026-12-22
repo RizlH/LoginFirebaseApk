@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:login_firebase/screen/loginScreen.dart';
-import 'package:login_firebase/screen/dashboard_screen.dart';
+import 'package:login_firebase/screens/loginScreen.dart';
+import 'package:login_firebase/screens/dashboard_screen.dart';
 
 class AuthWrapper extends StatelessWidget {
   const AuthWrapper({Key? key}) : super(key: key);

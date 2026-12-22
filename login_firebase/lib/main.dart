@@ -5,7 +5,7 @@ import 'package:login_firebase/firebase_options.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:login_firebase/notification_service.dart';
 import 'package:login_firebase/screens/dashboard_screen.dart';
-import 'package:login_firebase/widget/authWrapper.dart';
+import 'package:login_firebase/widgets/authWrapper.dart';
 
 
 void main() async {
